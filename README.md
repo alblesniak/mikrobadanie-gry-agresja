@@ -88,6 +88,7 @@ Zapisujcie tu każdą decyzję, która wpływa na wynik: definicję sceny, spos�
 | 2026-12-09 | Film: „Agresja to wina gier?” (Uwaga! Naukowy Bełkot) | spośród filmów o grach i agresji ma najdłuższe komentarze (mediana 22 słowa w próbie 100) i najwięcej dyskusji w odpowiedziach |
 | 2026-12-09 | Pobieramy wszystkie komentarze główne i wszystkie odpowiedzi | spory toczą się w odpowiedziach (282 odpowiedzi pod 100 komentarzami w próbie) |
 | 2026-12-09 | Zamiast pseudonimów kolumna `user_id` (authorChannelId), bez nicków | prostszy kod, a `user_id` pozwala liczyć powracających autorów; repozytorium prywatne |
+| 2026-12-09 | Pobrano całość: 1270 komentarzy (869 głównych, 401 odpowiedzi), 983 autorów, `data/processed/komentarze.csv` | zgadza się z licznikiem YouTube; dane usunąć albo pobrać od nowa do 2027-01-08 (30 dni) |
 
 ---
 
