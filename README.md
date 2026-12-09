@@ -1,8 +1,8 @@
-# [Tytuł projektu]
+# Agresja to wina gier? Na czym komentujący opierają swoje zdanie
 
-**Zespół:** [imię i nazwisko], [imię i nazwisko]
+**Zespół:** Albert Leśniak (prowadzący), mikro-badanie pokazowe na zajęcia 10.12.2026
 **Zajęcia:** Nowa humanistyka, kulturoznawstwo, studia magisterskie
-**Strona projektu:** [adres z GitHub Pages, np. https://nazwa-konta.github.io/nazwa-repozytorium/]
+**Strona projektu:** nie publikujemy (repozytorium prywatne, przykład na zajęcia)
 
 > [!NOTE]
 > **Na laboratorium:** instrukcje krok po kroku są w [podręczniku laboratorium](docs/podrecznik/README.md).
@@ -18,12 +18,18 @@ Wypełniajcie kartę na bieżąco. Pola 1–4 przygotowujecie na start, resztę 
 ### 1. Zjawisko i pytanie badawcze
 *O co pytam?*
 
-[Wpisz jedno główne pytanie badawcze i jedno lub dwa pytania pomocnicze.]
+**Pytanie główne:** na czym komentujący pod filmem popularnonaukowym „Agresja to wina gier?” (kanał Uwaga! Naukowy Bełkot) opierają swoje zdanie o związku gier z agresją: na badaniach, na własnym doświadczeniu czy na autorytecie autora filmu?
+
+**Pytania pomocnicze:**
+- Czy komentujący, którzy powołują się na własne doświadczenie („gram od dziecka…”), zajmują inne stanowisko niż ci, którzy powołują się na badania?
+- Kogo komentujący obwiniają za agresję, jeśli nie gry (rodziców, media, polityków)?
 
 ### 2. Pojęcie lub teoria
 *Co oświetli wynik?*
 
-[Np. horyzont oczekiwań, wspólnoty interpretacyjne, kapitał kulturowy, ramowanie, teoria adaptacji.]
+**Wiedza ekspercka a wiedza z doświadczenia:** kto i na jakiej podstawie ma prawo wypowiadać się o nauce. Komentarze pod filmem popularnonaukowym pokazują, jak odbiorcy przyjmują, przekładają albo odrzucają przekaz naukowy.
+
+**Panika moralna** (Stanley Cohen): pomocniczo, bo spór o gry powtarza dawne spory o komiksy, rock i telewizję.
 
 ### 3. Źródło tekstów
 *Skąd, ile i czy wolno pobrać?*
@@ -32,45 +38,44 @@ Jak pobrać: [przepisy](docs/przepisy/README.md) (plik, API, YouTube, scraping).
 
 | Źródło | Co z niego bierzemy | Ile tekstów | Regulamin / prawo sprawdzone? |
 |---|---|---|---|
-| [np. Wolne Lektury] | [tekst powieści] | [1] | [tak, domena publiczna] |
-| | | | |
+| YouTube, film [„Agresja to wina gier?”](https://www.youtube.com/watch?v=qgzB7Pkx0kg) (Uwaga! Naukowy Bełkot, 19.10.2026) | wszystkie komentarze i odpowiedzi pod filmem | ok. 1270 komentarzy głównych + odpowiedzi | tak: YouTube Data API v3, [zasady dla deweloperów](https://developers.google.com/youtube/terms/developer-policies); dane usuwamy albo pobieramy od nowa po 30 dniach; karta źródła: [prompts/karta_zrodla_v1.md](prompts/karta_zrodla_v1.md) |
 
 ### 4. Jednostka analizy
 *Cały tekst czy fragment?*
 
-[Np. scena, rozdział, akapit, komentarz, recenzja.]
+Komentarz: komentarz główny albo odpowiedź pod komentarzem (kolumna `typ`). Odpowiedzi zostawiamy, bo pod tym filmem toczą się w nich spory.
 
 ### 5. Karta kodowa
 *Pola, kategorie, definicje.*
 
 | Pole | Wartości | Definicja |
 |---|---|---|
-| [np. blame] | [Wokulski / Izabela / obie strony / społeczeństwo / brak] | [komu tekst przypisuje winę] |
+| [do wypracowania na zajęciach po czytaniu bez AI] | | |
 | evidence_quote | dosłowny cytat | fragment, na którym model oparł decyzję |
 
 ### 6. Walidacja
 *Ile tekstów sprawdzę ręcznie?*
 
-[Np. losowa próba 50 tekstów kodowana ręcznie bez patrzenia na wynik modelu; procent zgodności i kappa Cohena.]
+Na zajęciach: wszyscy kodują ręcznie te same 10 komentarzy, liczymy zgodność między osobami i z modelem. Potem: losowa próba 50 komentarzy kodowana ręcznie bez patrzenia na wynik modelu; procent zgodności i kappa Cohena.
 
 ### 7. Wizualizacja
 *Jaki wykres odpowie na pytanie?*
 
-[Jeden wykres, jedno pytanie.]
+Wykres słupkowy: podstawa wiedzy (badania / doświadczenie / autorytet / brak) w podziale na stanowisko, z liczebnością (n).
 
 ### 8. Analiza i porównania
 *Z czym porównam? Co policzę zwykłym liczeniem słów?*
 
-[Np. epoki, wersje, postaci; Korpusomat.]
+Komentarze główne a odpowiedzi; komentarze z pierwszych dni po premierze a późniejsze; liczba polubień według podstawy wiedzy.
 
 ### 9. Etyka i prawo
 *Dane osobowe, prawa autorskie, wybór modelu.*
 
-[Np. pseudonimizacja nicków, krótkie cytaty na stronie, surowe dane poza repozytorium.]
+Nicków nie zapisujemy: zamiast nich jest `user_id` (identyfikator kanału autora z API). Repozytorium jest prywatne, bo zawiera pełne teksty komentarzy; na zewnątrz pokazujemy tylko dane zbiorcze i krótkie cytaty bez nicków. Dane z YouTube API usuwamy albo pobieramy od nowa po 30 dniach. Do modelu językowego wysyłamy tylko tekst komentarza, bez `user_id`.
 
 ### 10. Czego ten projekt nie powie?
 
-[Granice: kogo nie obejmują dane, czego nie widzi metoda.]
+Komentujący pod jednym filmem jednego kanału popularnonaukowego to nie są „gracze” ani „Polacy”: to widzowie tego kanału, którzy zdecydowali się napisać komentarz. Komentarzy usuniętych i ukrytych przez YouTube nie widzimy.
 
 ---
 
@@ -80,7 +85,9 @@ Zapisujcie tu każdą decyzję, która wpływa na wynik: definicję sceny, spos�
 
 | Data | Decyzja | Dlaczego |
 |---|---|---|
-| [rrrr-mm-dd] | [np. rozdział powieści liczymy jako jedną scenę] | [w powieści nie ma scen jak w scenariuszu] |
+| 2026-12-09 | Film: „Agresja to wina gier?” (Uwaga! Naukowy Bełkot) | spośród filmów o grach i agresji ma najdłuższe komentarze (mediana 22 słowa w próbie 100) i najwięcej dyskusji w odpowiedziach |
+| 2026-12-09 | Pobieramy wszystkie komentarze główne i wszystkie odpowiedzi | spory toczą się w odpowiedziach (282 odpowiedzi pod 100 komentarzami w próbie) |
+| 2026-12-09 | Zamiast pseudonimów kolumna `user_id` (authorChannelId), bez nicków | prostszy kod, a `user_id` pozwala liczyć powracających autorów; repozytorium prywatne |
 
 ---
 
