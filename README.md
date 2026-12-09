@@ -38,7 +38,7 @@ Jak pobrać: [przepisy](docs/przepisy/README.md) (plik, API, YouTube, scraping).
 
 | Źródło | Co z niego bierzemy | Ile tekstów | Regulamin / prawo sprawdzone? |
 |---|---|---|---|
-| YouTube, film [„Agresja to wina gier?”](https://www.youtube.com/watch?v=qgzB7Pkx0kg) (Uwaga! Naukowy Bełkot, 19.10.2026) | wszystkie komentarze i odpowiedzi pod filmem | ok. 1270 komentarzy głównych + odpowiedzi | tak: YouTube Data API v3, [zasady dla deweloperów](https://developers.google.com/youtube/terms/developer-policies); dane usuwamy albo pobieramy od nowa po 30 dniach; karta źródła: [prompts/karta_zrodla_v1.md](prompts/karta_zrodla_v1.md) |
+| YouTube, film [„Agresja to wina gier?”](https://www.youtube.com/watch?v=qgzB7Pkx0kg) (Uwaga! Naukowy Bełkot, 19.10.2026) | wszystkie komentarze i odpowiedzi pod filmem | 1270 komentarzy: 869 głównych i 401 odpowiedzi (stan 9.12.2026) | tak: YouTube Data API v3, [zasady dla deweloperów](https://developers.google.com/youtube/terms/developer-policies); dane usuwamy albo pobieramy od nowa po 30 dniach; karta źródła: [prompts/karta_zrodla_v1.md](prompts/karta_zrodla_v1.md) |
 
 ### 4. Jednostka analizy
 *Cały tekst czy fragment?*
