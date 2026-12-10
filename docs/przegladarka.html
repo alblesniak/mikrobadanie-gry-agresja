@@ -503,7 +503,7 @@
                         if (vals.size === 0) return true;
                         return vals.has(c[f]);
                     });
-                });
+                }).length;
 
                 const countEl = btn.querySelector('.count');
                 countEl.textContent = `(${count})`;
