@@ -50,7 +50,13 @@ Komentarz: komentarz główny albo odpowiedź pod komentarzem (kolumna `typ`). O
 
 | Pole | Wartości | Definicja |
 |---|---|---|
-| [do wypracowania na zajęciach po czytaniu bez AI] | | |
+| `temat` | gry_i_agresja / film_i_autor / polityka / inne | o czym jest komentarz |
+| `stanowisko` | odrzuca / niuansuje / popiera / brak | stosunek do tezy „brutalne gry powodują agresję” (według intencji, nie dosłownego sensu) |
+| `podstawa` | badania / wlasne_doswiadczenie / obserwacja_innych / analogia_historyczna / autorytet / brak | główne uzasadnienie stanowiska |
+| `ironia` | tak / nie | dosłowny sens jest odwrotny do intencji |
+| `winny` | rodzice / politycy / media_spolecznosciowe / szkola_panstwo / inne / brak | kogo komentarz obwinia zamiast gier |
+
+Szkic z czytania 100 losowych komentarzy (#2): [notatki z czytania](prompts/notatki_z_czytania.md).
 | evidence_quote | dosłowny cytat | fragment, na którym model oparł decyzję |
 
 ### 6. Walidacja
@@ -89,6 +95,8 @@ Zapisujcie tu każdą decyzję, która wpływa na wynik: definicję sceny, spos�
 | 2026-12-09 | Pobieramy wszystkie komentarze główne i wszystkie odpowiedzi | spory toczą się w odpowiedziach (282 odpowiedzi pod 100 komentarzami w próbie) |
 | 2026-12-09 | Zamiast pseudonimów kolumna `user_id` (authorChannelId), bez nicków | prostszy kod, a `user_id` pozwala liczyć powracających autorów; repozytorium prywatne |
 | 2026-12-09 | Pobrano całość: 1270 komentarzy (869 głównych, 401 odpowiedzi), 983 autorów, `data/processed/komentarze.csv` | zgadza się z licznikiem YouTube; dane usunąć albo pobrać od nowa do 2027-01-08 (30 dni) |
+| 2026-12-10 | Do czytania: 100 losowych komentarzy ze wszystkich (`random_state=42`), nie 100 najnowszych | próbka z etapu 1 zawierała tylko najnowsze komentarze główne |
+| 2026-12-10 | Kategorie z czytania: temat, stanowisko, podstawa, ironia, winny | tylko 58/100 komentarzy dotyczy gier; ironia w 32/100; stanowisko prawie zawsze „odrzuca”, więc ciekawsza jest podstawa |
 
 ---
 
