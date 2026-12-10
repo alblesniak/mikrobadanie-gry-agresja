@@ -55,9 +55,9 @@ Komentarz: komentarz główny albo odpowiedź pod komentarzem (kolumna `typ`). O
 | `podstawa` | badania / wlasne_doswiadczenie / obserwacja_innych / analogia_historyczna / autorytet / brak | główne uzasadnienie stanowiska |
 | `ironia` | tak / nie | dosłowny sens jest odwrotny do intencji |
 | `winny` | rodzice / politycy / media_spolecznosciowe / szkola_panstwo / inne / brak | kogo komentarz obwinia zamiast gier |
+| `evidence_quote` | dosłowny cytat | fragment, na którym model oparł decyzję |
 
 Szkic z czytania 100 losowych komentarzy (#2): [notatki z czytania](prompts/notatki_z_czytania.md).
-| evidence_quote | dosłowny cytat | fragment, na którym model oparł decyzję |
 
 ### 6. Walidacja
 *Ile tekstów sprawdzę ręcznie?*
