@@ -385,7 +385,7 @@
         // Załaduj dane
         async function loadData() {
             try {
-                const response = await fetch('../dane/komentarze.json');
+                const response = await fetch('dane/komentarze.json');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 allComments = await response.json();
                 initFilters();
