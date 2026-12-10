@@ -19,6 +19,40 @@
             padding: 20px;
         }
 
+        .navbar {
+            background: white;
+            border-bottom: 2px solid #3498db;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .navbar-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3498db;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .navbar a:hover {
+            color: #2980b9;
+        }
+
+        .navbar a.active {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
@@ -283,6 +317,13 @@
     </style>
 </head>
 <body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="przegladarka.html" class="active">Eksplorator cytatów</a>
+        </div>
+    </div>
+
     <div class="container">
         <h1>Gry a agresja: co mówią komentujący</h1>
 
@@ -583,6 +624,27 @@
         });
 
         // Start
+        loadData();
+
+        // Odczytaj parametry URL
+        function loadFiltersFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            params.forEach((value, field) => {
+                if (filters.hasOwnProperty(field) && value) {
+                    filters[field].add(value);
+                }
+            });
+            if (new URLSearchParams(window.location.search).size > 0) {
+                updateUI();
+            }
+        }
+
+        // Po załadowaniu danych, zaaplikuj filtry z URL
+        const originalLoadData = loadData;
+        loadData = function() {
+            originalLoadData();
+            setTimeout(loadFiltersFromURL, 100);
+        };
         loadData();
     </script>
 </body>
