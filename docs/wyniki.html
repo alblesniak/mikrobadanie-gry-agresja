@@ -523,7 +523,7 @@
 
             const layout = {
                 title: { text: `Odsetek komentarzy głównych z 10+ polubieniami (n=${filtered.length})`, font: { size: 14 } },
-                xaxis: { title: '%', range: [0, Math.max(...percentages.map(p => p.pct)) * 1.15] },
+                xaxis: { title: '%', range: [0, Math.max(...percentages.map(p => p.pct)) * 1.45] },
                 yaxis: { autorange: 'reversed' },
                 margin: { l: 170, r: 150, t: 50, b: 50 },
                 hovermode: 'closest'
@@ -551,6 +551,8 @@
                     y: ['Komentarze główne', 'Odpowiedzi'],
                     x: y_vals,
                     name: categoryLabels.stanowisko[pos],
+                    // te same kolory co w pytaniu 3; „brak” szary, bo czerwony jest dla wniosków
+                    marker: { color: { odrzuca: '#1f77b4', niuansuje: '#ff7f0e', popiera: '#2ca02c', brak: '#b0b0b0' }[pos] },
                     type: 'bar',
                     orientation: 'h',
                     text: y_vals.map(v => v.toFixed(0) + '%'),
