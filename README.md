@@ -57,7 +57,7 @@ Komentarz: komentarz główny albo odpowiedź pod komentarzem (kolumna `typ`). O
 | `winny` | rodzice / politycy / media_spolecznosciowe / szkola_panstwo / inne / brak | kogo komentarz obwinia zamiast gier |
 | `evidence_quote` | dosłowny cytat | fragment, na którym model oparł decyzję |
 
-Szkic z czytania 100 losowych komentarzy (#2): [notatki z czytania](prompts/notatki_z_czytania.md).
+Szkic z czytania 100 losowych komentarzy (#2): [notatki z czytania](notatki/01_czytanie_probki.md); całość notatek badawczych w [`notatki/`](notatki/).
 
 ### 6. Walidacja
 *Ile tekstów sprawdzę ręcznie?*

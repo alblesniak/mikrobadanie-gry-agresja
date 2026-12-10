@@ -1,39 +1,6 @@
-# Notatki z czytania próbki (etap 2)
+# Kody ręczne 100 komentarzy
 
-Próbka: 100 losowych komentarzy ze wszystkich 1270 (`random_state=42`): 69 komentarzy głównych i 31 odpowiedzi. Plik: [`data/processed/probka_czytanie.csv`](../data/processed/probka_czytanie.csv). Czytane 10.12.2026, bez modelu językowego. Issue: #2.
-
-## Co zobaczyłem
-
-1. **Tylko 58 na 100 komentarzy dotyczy gier i agresji.** Reszta to: prośby o kolejne odcinki (5, 20, 67, 78, 86), pochwały i krytyka filmu (9, 15, 18, 26, 57), polityka bez odniesienia do gier (6, 49, 61), memy i odpowiedzi, których nie da się zrozumieć bez wątku (11, 40, 47, 65, 81, 95).
-2. **Prawie wszyscy odrzucają tezę, że gry powodują agresję:** 45 odrzuca, 9 niuansuje, 2 popiera, 44 nie zajmuje stanowiska. Samo stanowisko niewiele powie: ciekawsze jest to, **jak** je uzasadniają.
-3. **Najczęstsze uzasadnienie to własne doświadczenie** (21 z 56 komentarzy ze stanowiskiem): „grałem w GTA, a jak wleci mi mucha, to wypuszczam ją przez okno” (43), długi komentarz 98 z biografią gracza od Commodore 64. **Badania** pojawiają się rzadko (4): w 63 ktoś cytuje badanie z Holandii i streszczenie z Gemini, w 29 i 80 badania są podważane.
-4. **Analogia historyczna, czyli panika moralna z perspektywy komentujących** (7): komiksy, rap, kreskówki, „ciekawe, na co zwalali winę, kiedy nie było gier” (100), szachy (70), Stalin i bilard (94). Pojęcie Cohena pojawia się w komentarzach bez nazwy.
-5. **Ironia jest wszędzie:** 32 na 100 komentarzy, w tym 24 z 58 o grach. Bardzo często stanowisko wyraża się przez udawane „przyznanie się”: „po spieprzeniu combo w Ninja Fruit idę do Lidla z kataną” (55), „gram w FIFĘ i gram jak młody Messi” (76). Dosłownie to „gry wpływają na zachowanie”, a znaczy „nie wpływają”. **To będzie największa pułapka dla modelu.**
-6. **Kogo obwiniają zamiast gier:** rodziców i wychowanie (3, 7, 54, 84, 96), polityków (38, 59, 68), media społecznościowe (30, 51, 85, 91, 98), szkołę i państwo (3, 27, 66).
-7. **Kontekst polityczny:** film odpowiada na wypowiedzi polityków (premier, Mentzen). Część komentarzy to spór polityczny, a nie o gry.
-8. **Odpowiedzi bez komentarza nadrzędnego są często nieczytelne:** 13 z 31 odpowiedzi nie da się zakodować bez wątku (2, 11, 40, 47…).
-
-## Kategorie: szkic (do pola 5)
-
-| Pole | Wartości | Definicja | Przykład |
-|---|---|---|---|
-| `temat` | gry_i_agresja / film_i_autor / polityka / inne | o czym jest komentarz | 42 / 57 / 49 / 5 |
-| `stanowisko` | odrzuca / niuansuje / popiera / brak | stosunek do tezy „brutalne gry powodują agresję”; *niuansuje*: gry mogą wzmacniać problemy, ale nie są przyczyną | 100 / 85 / 50 / 9 |
-| `podstawa` | badania / wlasne_doswiadczenie / obserwacja_innych / analogia_historyczna / autorytet / brak | na czym autor opiera stanowisko; jedna, główna | 63 / 42 / 14 / 41 / 59 / 38 |
-| `ironia` | tak / nie | czy dosłowny sens jest odwrotny do intencji | 76 / 7 |
-| `winny` | rodzice / politycy / media_spolecznosciowe / szkola_panstwo / inne / brak | kogo komentarz obwinia zamiast gier (pytanie pomocnicze 2) | 96 / 38 / 30 / 66 / 29 / 42 |
-
-## Pytania i decyzje na etap 3
-
-- **Odpowiedzi:** do promptu dołączyć tekst komentarza nadrzędnego jako kontekst („odpowiada na: …”), ale kodować tylko odpowiedź.
-- **Ironia przed stanowiskiem:** w prompcie najpierw ocena ironii, potem stanowisko według intencji, nie dosłownego sensu.
-- **„Niuansuje” jest najtrudniejsze:** granica z „popiera” (99) i z „brak” (62: zmienia definicję agresji). Potrzebna lepsza definicja.
-- **`podstawa` tylko przy stanowisku:** gdy `stanowisko = brak`, `podstawa = brak`.
-- Trudne przypadki do testu modelu: 1, 8, 29, 55, 62, 76, 85, 99.
-
-## Kodowanie ręczne wszystkich 100
-
-Kodował: student (symulacja), 10.12.2026, przed napisaniem promptu. Te kody posłużą do porównania z modelem w etapie 3.
+Kodował: Claude, 10.12.2026, przed napisaniem promptu. Te kody posłużą do porównania z modelem w etapie 3. Wersja do obliczeń: [`data/processed/kody_reczne.csv`](../data/processed/kody_reczne.csv). Wywód, z którego wyszły kategorie: [01_czytanie_probki.md](01_czytanie_probki.md).
 
 | nr | typ | temat | stanowisko | podstawa | winny | ironia | uwagi |
 |---|---|---|---|---|---|---|---|
