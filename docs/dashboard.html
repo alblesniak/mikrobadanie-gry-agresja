@@ -410,6 +410,8 @@
                 plotDiv.className = 'plot';
                 div.appendChild(plotDiv);
 
+                container.appendChild(div);
+
                 const trace = {
                     y: labels,
                     x: values,
@@ -433,6 +435,7 @@
                 const config = { responsive: true };
 
                 Plotly.newPlot(plotDiv, [trace], layout, config);
+                Plotly.relayout(plotDiv, { width: undefined });
 
                 plotDiv.on('plotly_click', (data) => {
                     const clicked = data.points[0];
@@ -446,8 +449,6 @@
                     
                     window.location.href = `przegladarka.html?${params.toString()}`;
                 });
-
-                container.appendChild(div);
             });
         }
 
