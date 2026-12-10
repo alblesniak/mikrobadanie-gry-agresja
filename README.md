@@ -97,6 +97,10 @@ Zapisujcie tu każdą decyzję, która wpływa na wynik: definicję sceny, spos�
 | 2026-12-09 | Pobrano całość: 1270 komentarzy (869 głównych, 401 odpowiedzi), 983 autorów, `data/processed/komentarze.csv` | zgadza się z licznikiem YouTube; dane usunąć albo pobrać od nowa do 2027-01-08 (30 dni) |
 | 2026-12-10 | Do czytania: 100 losowych komentarzy ze wszystkich (`random_state=42`), nie 100 najnowszych | próbka z etapu 1 zawierała tylko najnowsze komentarze główne |
 | 2026-12-10 | Kategorie z czytania: temat, stanowisko, podstawa, ironia, winny | tylko 58/100 komentarzy dotyczy gier; ironia w 32/100; stanowisko prawie zawsze „odrzuca”, więc ciekawsza jest podstawa |
+| 2026-12-10 | Model `gpt-6-luna`, `temperature=0` i `reasoning_effort="none"` | wybrany z listy modeli dostępnych dla klucza; według dokumentacji OpenAI najtańszy do prostych zadań na dużej liczbie tekstów (0,1 USD za 1 mln tokenów wejścia); bez `reasoning_effort="none"` model odrzuca `temperature=0` |
+| 2026-12-10 | Do kodowania całości: `prompts/karta_kodowa_v3.md` | test na 100 komentarzach, zgodność z kodami ręcznymi: temat 83%, stanowisko 78%, podstawa 77%, ironia 89%, winny 87%; v2 wypadła gorzej (zawężona ironia); w v3 tylko 1 cytat na 100 niezgodny z tekstem |
+| 2026-12-10 | Wynik modelu traktujemy jako zmienny | dwa przebiegi tego samego promptu przy `temperature=0` dały różne stanowisko w 9 na 100 komentarzy; różnica kilku punktów między wersjami promptu to szum |
+| 2026-12-10 | Kategoria „popiera” wymaga ręcznego sprawdzenia | model w v3 nie przypisał jej ani razu (ręcznie: 2 na 100), daje zamiast niej „niuansuje” |
 
 ---
 
