@@ -76,6 +76,14 @@
             gap: 15px;
         }
 
+        .filter-hint {
+            grid-column: 1 / -1;
+            font-size: 12px;
+            color: #666;
+            margin-top: -5px;
+            font-style: italic;
+        }
+
         .filter-group {
             display: flex;
             flex-direction: column;
@@ -228,6 +236,7 @@
                     <option value="">Wszystkie</option>
                 </select>
             </div>
+            <div class="filter-hint">Kliknij słupek, żeby zobaczyć cytaty w eksploratorze.</div>
         </div>
 
         <div class="metrics">
@@ -301,6 +310,15 @@
             podstawa: '',
             ironia: '',
             typ: ''
+        };
+
+        const chartTitles = {
+            temat: 'Temat',
+            stanowisko: 'Stanowisko',
+            podstawa: 'Podstawa argumentacji',
+            ironia: 'Ironia',
+            winny: 'Kogo obwiniają',
+            typ: 'Typ wypowiedzi'
         };
 
         // Załaduj dane
@@ -393,20 +411,22 @@
                 div.appendChild(plotDiv);
 
                 const trace = {
-                    x: labels,
-                    y: values,
+                    y: labels,
+                    x: values,
                     type: 'bar',
+                    orientation: 'h',
                     marker: { color: '#3498db' },
-                    hoverinfo: 'y+text',
+                    hoverinfo: 'x+text',
                     hovertext: labels,
-                    text: values.map(v => `n=${v}`)
+                    text: values.map(v => v.toString()),
+                    textposition: 'outside'
                 };
 
                 const layout = {
-                    title: { text: `${categoryLabels[field] ? Object.keys(categoryLabels).find(k => k === field) : field} (n=${data.length})`.replace(/([A-Z])/g, ' $1').trim(), font: { size: 14 } },
-                    xaxis: { tickangle: -45 },
-                    yaxis: { title: 'Liczba' },
-                    margin: { b: 100, l: 50, t: 50, r: 20 },
+                    title: { text: `${chartTitles[field]} (n=${data.length})`, font: { size: 14 } },
+                    xaxis: { title: 'Liczba' },
+                    yaxis: { automargin: true },
+                    margin: { l: 150, r: 50, t: 50, b: 50 },
                     hovermode: 'closest'
                 };
 
