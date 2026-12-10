@@ -62,6 +62,11 @@ Gdy autor żartem „przyznaje”, że gry albo coś niewinnego zrobiły z niego
 Zwróć tylko obiekt JSON z kluczami temat, ironia, stanowisko, podstawa, winny, evidence_quote, bez żadnego innego tekstu.
 ```
 
+## Uwagi dla osób kodujących ręcznie
+
+Te zasady nie są częścią promptu (model stosuje je już sam), ale obowiązują przy kodowaniu ręcznym, np. w próbie do walidacji:
+- Podziękowanie za film, polecenie go komuś albo pytanie w rodzaju „czy premier widział ten film?” bez własnej tezy o grach: stanowisko = `brak` (decyzja prowadzącego w Issue #3).
+
 ## Przykład odpowiedzi
 
 Dla komentarza nr 42 z próbki do czytania (nie należy do testu):
