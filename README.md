@@ -97,10 +97,27 @@ Zapisujcie tu każdą decyzję, która wpływa na wynik: definicję sceny, spos�
 | 2026-12-09 | Pobrano całość: 1270 komentarzy (869 głównych, 401 odpowiedzi), 983 autorów, `data/processed/komentarze.csv` | zgadza się z licznikiem YouTube; dane usunąć albo pobrać od nowa do 2027-01-08 (30 dni) |
 | 2026-12-10 | Do czytania: 100 losowych komentarzy ze wszystkich (`random_state=42`), nie 100 najnowszych | próbka z etapu 1 zawierała tylko najnowsze komentarze główne |
 | 2026-12-10 | Kategorie z czytania: temat, stanowisko, podstawa, ironia, winny | tylko 58/100 komentarzy dotyczy gier; ironia w 32/100; stanowisko prawie zawsze „odrzuca”, więc ciekawsza jest podstawa |
+| 2026-12-10 | Akcent pytania badawczego: nie „czy się zgadzają”, tylko „czym uzasadniają” | 45 z 56 komentarzy ze stanowiskiem odrzuca tezę; badania przywołane tylko 4 razy, choć film jest o badaniach (#2) |
 | 2026-12-10 | Model `gpt-6-luna`, `temperature=0` i `reasoning_effort="none"` | wybrany z listy modeli dostępnych dla klucza; według dokumentacji OpenAI najtańszy do prostych zadań na dużej liczbie tekstów (0,1 USD za 1 mln tokenów wejścia); bez `reasoning_effort="none"` model odrzuca `temperature=0` |
 | 2026-12-10 | Do kodowania całości: `prompts/karta_kodowa_v3.md` | test na 100 komentarzach, zgodność z kodami ręcznymi: temat 83%, stanowisko 78%, podstawa 77%, ironia 89%, winny 87%; v2 wypadła gorzej (zawężona ironia); w v3 tylko 1 cytat na 100 niezgodny z tekstem |
 | 2026-12-10 | Wynik modelu traktujemy jako zmienny | dwa przebiegi tego samego promptu przy `temperature=0` dały różne stanowisko w 9 na 100 komentarzy; różnica kilku punktów między wersjami promptu to szum |
 | 2026-12-10 | Kategoria „popiera” wymaga ręcznego sprawdzenia | model w v3 nie przypisał jej ani razu (ręcznie: 2 na 100), daje zamiast niej „niuansuje” |
+
+---
+
+## Jak powstał ten projekt
+
+Projekt pokazowy: Claude (asystent AI) wykonał go tak, jak zrobiłby to student, a prowadzący dawał zadania, pytał i rozstrzygał. Cała rozmowa jest w Issues; wpisy Claude'a kończą się podpisem „— Claude”. Błędy i poprawki są prawdziwe.
+
+| Etap | Issue | Problemy po drodze | Wynik |
+|---|---|---|---|
+| 1. Pobranie komentarzy z API YouTube | #1 | #4 zerwane połączenie | `data/processed/komentarze.csv` (1270) |
+| 2. Czytanie próbki bez AI | #2 | | [`notatki/01_czytanie_probki.md`](notatki/01_czytanie_probki.md), pole 5 |
+| 3. Prompt systemowy i test na próbce | #3 | #5 czat Copilota, #6 `temperature` | [`prompts/karta_kodowa_v3.md`](prompts/karta_kodowa_v3.md), [`notatki/02_test_promptu.md`](notatki/02_test_promptu.md) |
+| 4. Kodowanie całości, analiza, wykresy | (w toku) | | |
+| 5. Przeglądarka komentarzy na GitHub Pages | | | |
+
+Zrzuty ekranu użyte w Issues: `docs/kuchnia/`.
 
 ---
 
