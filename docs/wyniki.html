@@ -259,7 +259,7 @@
             <div id="plot5" class="plot"></div>
             <div class="conclusion">
                 <div class="conclusion-label">Wniosek</div>
-                <div class="conclusion-text">Polubienia zbierają krótkie, często ironiczne riposty, a nie powoływanie się na badania. Większość komentarzy nie ma żadnego polubienia, więc o „popularności" decyduje kilkanaście wpisów.</div>
+                <div class="conclusion-text">Polubienia zbierają krótkie, często ironiczne riposty, a nie powoływanie się na badania. Większość komentarzy nie ma żadnego polubienia, więc o „popularności" decyduje kilkanaście wpisów. Najwyższy słupek, „autorytet" (18%), to tylko 2 z 11 komentarzy, więc go nie interpretujemy.</div>
             </div>
         </div>
 
@@ -322,7 +322,7 @@
             },
             typ: {
                 komentarz: 'Komentarz',
-                odpowiedz: 'Odpowiedź'
+                odpowiedź: 'Odpowiedź'
             }
         };
 
@@ -363,7 +363,7 @@
                 x: values,
                 type: 'bar',
                 orientation: 'h',
-                marker: { color: '#e74c3c' },
+                marker: { color: '#4a6fa5' },
                 text: values.map(v => v.toString()),
                 textposition: 'outside'
             };
@@ -403,7 +403,7 @@
                 x: values,
                 type: 'bar',
                 orientation: 'h',
-                marker: { color: '#e74c3c' },
+                marker: { color: '#4a6fa5' },
                 text: values.map(v => v.toString()),
                 textposition: 'outside'
             };
@@ -481,7 +481,7 @@
                 x: values,
                 type: 'bar',
                 orientation: 'h',
-                marker: { color: '#e74c3c' },
+                marker: { color: '#4a6fa5' },
                 text: values.map(v => v.toString()),
                 textposition: 'outside'
             };
@@ -506,26 +506,26 @@
             const labels = basis_list.map(b => categoryLabels.podstawa[b]);
             const percentages = basis_list.map(basis => {
                 const subset = filtered.filter(c => (c.podstawa || 'brak') === basis);
-                if (subset.length === 0) return 0;
+                if (subset.length === 0) return { pct: 0, popular: 0, total: 0 };
                 const popular = subset.filter(c => (c.polubienia || 0) >= 10).length;
-                return (popular / subset.length) * 100;
+                return { pct: (popular / subset.length) * 100, popular, total: subset.length };
             });
 
             const trace = {
                 y: labels,
-                x: percentages,
+                x: percentages.map(p => p.pct),
                 type: 'bar',
                 orientation: 'h',
-                marker: { color: '#e74c3c' },
-                text: percentages.map(v => v.toFixed(1) + '%'),
+                marker: { color: '#4a6fa5' },
+                text: percentages.map(p => p.pct.toFixed(1) + '% (n=' + p.total + ')'),
                 textposition: 'outside'
             };
 
             const layout = {
                 title: { text: `Odsetek komentarzy głównych z 10+ polubieniami (n=${filtered.length})`, font: { size: 14 } },
-                xaxis: { title: '%', range: [0, Math.max(...percentages) * 1.15] },
+                xaxis: { title: '%', range: [0, Math.max(...percentages.map(p => p.pct)) * 1.15] },
                 yaxis: { autorange: 'reversed' },
-                margin: { l: 170, r: 50, t: 50, b: 50 },
+                margin: { l: 170, r: 150, t: 50, b: 50 },
                 hovermode: 'closest'
             };
 
@@ -536,7 +536,7 @@
         // Wykres 6: 100% stacked bar (stanowisko w komentarzach głównych i odpowiedziach)
         function renderPlot6() {
             const filtered = allComments.filter(c => c.temat === 'gry_i_agresja');
-            const typs = ['komentarz', 'odpowiedz'];
+            const typs = ['komentarz', 'odpowiedź'];
             const positions = ['odrzuca', 'niuansuje', 'popiera', 'brak'];
             
             const traces = [];
