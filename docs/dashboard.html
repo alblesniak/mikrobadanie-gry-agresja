@@ -424,8 +424,8 @@
 
                 const layout = {
                     title: { text: `${chartTitles[field]} (n=${data.length})`, font: { size: 14 } },
-                    xaxis: { title: 'Liczba' },
-                    yaxis: { automargin: true },
+                    xaxis: { title: 'Liczba', range: [0, Math.max(...values) * 1.15] },
+                    yaxis: { automargin: true, autorange: 'reversed' },
                     margin: { l: 150, r: 50, t: 50, b: 50 },
                     hovermode: 'closest'
                 };
