@@ -213,8 +213,8 @@
 
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1fr;
+            gap: 40px;
             margin-bottom: 20px;
         }
 
@@ -225,9 +225,18 @@
             background: white;
         }
 
+        .chart-title {
+            padding: 15px;
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
         iframe {
             width: 100%;
-            height: 400px;
+            height: 560px;
             border: none;
         }
 
@@ -245,27 +254,30 @@
             margin: 20px 0;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
+        @media (min-width: 901px) {
+            .wrapper {
+                display: grid;
+                grid-template-columns: 300px 1fr;
+                gap: 30px;
             }
 
-            h1 {
-                font-size: 20px;
-                margin-bottom: 20px;
+            .sidebar {
+                grid-column: 1;
             }
 
-            .filter-buttons {
-                gap: 6px;
+            .filters-section {
+                position: sticky;
+                top: 20px;
             }
 
-            .filter-btn {
-                padding: 6px 10px;
-                font-size: 12px;
+            .main-content {
+                grid-column: 2;
             }
+        }
 
-            .charts-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 900px) {
+            .wrapper {
+                display: block;
             }
         }
     </style>
@@ -274,32 +286,42 @@
     <div class="container">
         <h1>Gry a agresja: co mówią komentujący</h1>
 
-        <div class="filters-section" id="filtersContainer"></div>
+        <div class="wrapper">
+            <div class="sidebar">
+                <div class="filters-section" id="filtersContainer"></div>
+            </div>
 
-        <div class="controls">
-            <div class="counter" id="counter"></div>
-            <button class="clear-btn" id="clearBtn">Wyczyść filtry</button>
+            <div class="main-content">
+                <div class="controls">
+                    <div class="counter" id="counter"></div>
+                    <button class="clear-btn" id="clearBtn">Wyczyść filtry</button>
+                </div>
+
+                <div class="comments-list" id="commentsList">
+                    <div class="loading">Wczytywanie danych...</div>
+                </div>
+
+                <button class="load-more" id="loadMoreBtn" style="display: none;">Pokaż więcej</button>
+            </div>
         </div>
-
-        <div class="comments-list" id="commentsList">
-            <div class="loading">Wczytywanie danych...</div>
-        </div>
-
-        <button class="load-more" id="loadMoreBtn" style="display: none;">Pokaż więcej</button>
 
         <div class="charts-section">
             <h2>Wykresy</h2>
             <div class="charts-grid">
                 <div class="chart-container">
+                    <div class="chart-title">Jakie są podstawy argumentacji w zależności od stanowiska?</div>
                     <iframe src="wykresy/podstawa_wg_stanowiska.html"></iframe>
                 </div>
                 <div class="chart-container">
+                    <div class="chart-title">Kto ponosi winę za zjawisko agresji?</div>
                     <iframe src="wykresy/winny.html"></iframe>
                 </div>
                 <div class="chart-container">
+                    <div class="chart-title">Które komentarze otrzymują więcej polubień?</div>
                     <iframe src="wykresy/polubienia.html"></iframe>
                 </div>
                 <div class="chart-container">
+                    <div class="chart-title">Jakie stanowiska przyjmują komentujący i osoby odpowiadające?</div>
                     <iframe src="wykresy/stanowisko_wg_typu.html"></iframe>
                 </div>
             </div>
