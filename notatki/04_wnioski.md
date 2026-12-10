@@ -42,7 +42,7 @@ Wykres: odsetek komentarzy głównych z co najmniej 10 polubieniami, według pod
 
 Liczby: z 10 i więcej polubieniami jest 8,5% wszystkich komentarzy; z ironią 10,6%, bez ironii 7,5%; z badaniami 0% (0 z 20). Trzy najbardziej lubiane komentarze (1205–1758 polubień) nie mają żadnego uzasadnienia. Mediana polubień wynosi wszędzie 0.
 
-**Wniosek:** Polubienia zbierają krótkie, często ironiczne riposty, a nie powoływanie się na badania. Większość komentarzy nie ma żadnego polubienia, więc o „popularności” decyduje kilkanaście wpisów.
+**Wniosek:** Polubienia zbierają krótkie, często ironiczne riposty, a nie powoływanie się na badania. Większość komentarzy nie ma żadnego polubienia, więc o „popularności” decyduje kilkanaście wpisów. Najwyższy słupek, „autorytet” (18%), to tylko 2 z 11 komentarzy, więc go nie interpretujemy.
 
 ## 6. Czy w odpowiedziach dyskusja wygląda inaczej?
 
