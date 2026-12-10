@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gry a agresja: wyniki</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 2px solid #3498db;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .navbar-content {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3498db;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .navbar a:hover {
+            color: #2980b9;
+        }
+
+        .navbar a.active {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3498db;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 8px;
+        }
+
+        .plot {
+            width: 100%;
+            height: 400px;
+            margin-bottom: 25px;
+        }
+
+        .conclusion {
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            background: #fef5f5;
+            border-radius: 4px;
+        }
+
+        .conclusion-label {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .conclusion-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .methodology {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .methodology h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .methodology-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .plot {
+                height: 350px;
+            }
+
+            .navbar-content {
+                gap: 15px;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #95a5a6;
+            font-size: 16px;
+        }
+
+        .error {
+            background: #fadbd8;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <a href="wyniki.html" class="active">Wyniki</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="przegladarka.html">Eksplorator cytatów</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Gry a agresja: co pokazują komentarze</h1>
+        
+        <div class="intro">
+            Film jest o badaniach, ale komentujący prawie się na nie nie powołują, tylko mówią o sobie.
+        </div>
+
+        <!-- Sekcja 1 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 1</div>
+                <div class="section-title">Czy komentujący zgadzają się z tezą, że gry powodują agresję?</div>
+            </div>
+            <div id="plot1" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">Trzy na cztery wypowiedzi odrzucają tezę, a popiera ją co dwudziesta. Pod tym filmem nie ma sporu „za i przeciw". Ciekawsze jest więc, czym komentujący uzasadniają swoje zdanie.</div>
+            </div>
+        </div>
+
+        <!-- Sekcja 2 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 2</div>
+                <div class="section-title">Na czym opierają swoje zdanie?</div>
+            </div>
+            <div id="plot2" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">Przypuszczenie się sprawdziło. Film jest o badaniach, a na badania powołuje się tylko 4% wypowiedzi. Najczęstszym argumentem jest „gram i nikogo nie zabiłem", czyli własne doświadczenie. Co trzecia wypowiedź nie ma żadnego uzasadnienia.</div>
+            </div>
+        </div>
+
+        <!-- Sekcja 3 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 3</div>
+                <div class="section-title">Czy doświadczenie i badania prowadzą do innego stanowiska?</div>
+            </div>
+            <div id="plot3" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">Kto mówi o sobie albo o dawnych „moral panics", odrzuca tezę stanowczo. Kto przywołuje badania, częściej pisze „to zależy". Przy 22 wypowiedziach z badaniami to sygnał, a nie pewny wynik.</div>
+            </div>
+        </div>
+
+        <!-- Sekcja 4 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 4</div>
+                <div class="section-title">Kogo obwiniają za agresję, jeśli nie gry?</div>
+            </div>
+            <div id="plot4" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">Większość odrzucających nikogo nie wskazuje: zdejmują winę z gier i na tym kończą. Kto wskazuje, najczęściej wymienia rodziców, a potem polityków, którzy według komentujących szukają łatwego kozła ofiarnego.</div>
+            </div>
+        </div>
+
+        <!-- Sekcja 5 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 5</div>
+                <div class="section-title">Co zbiera polubienia?</div>
+            </div>
+            <div id="plot5" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">Polubienia zbierają krótkie, często ironiczne riposty, a nie powoływanie się na badania. Większość komentarzy nie ma żadnego polubienia, więc o „popularności" decyduje kilkanaście wpisów.</div>
+            </div>
+        </div>
+
+        <!-- Sekcja 6 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">Pytanie 6</div>
+                <div class="section-title">Czy w odpowiedziach dyskusja wygląda inaczej?</div>
+            </div>
+            <div id="plot6" class="plot"></div>
+            <div class="conclusion">
+                <div class="conclusion-label">Wniosek</div>
+                <div class="conclusion-text">W odpowiedziach ludzie rzadziej deklarują stanowisko, a częściej dopowiadają, żartują albo kłócą się o szczegóły. Uwaga: przy odpowiedziach model koduje stanowisko mniej trafnie (zgodność 74%, kappa 0,48).</div>
+            </div>
+        </div>
+
+        <!-- Sekcja metodologia -->
+        <div class="methodology">
+            <h2>Jak to policzyliśmy</h2>
+            <div class="methodology-text">
+                1270 komentarzy z YouTube. Kodowanie modelem <code>gpt-6-luna</code> według karty kodowej v3; 218 rzadkich stanowisk przeczytaliśmy i poprawiliśmy ręcznie. Walidacja na 50 komentarzach: zgodność z kodami ręcznymi 80–92%, kappa 0,65–0,77.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Słownik etykiet (skopiowany z dashboard.html)
+        const categoryLabels = {
+            temat: {
+                gry_i_agresja: 'Gry i agresja',
+                film_i_autor: 'Film i autor',
+                polityka: 'Polityka',
+                inne: 'Inne'
+            },
+            stanowisko: {
+                odrzuca: 'Odrzuca',
+                niuansuje: 'Niuansuje',
+                popiera: 'Popiera',
+                brak: 'Brak'
+            },
+            podstawa: {
+                wlasne_doswiadczenie: 'Własne doświadczenie',
+                obserwacja_innych: 'Obserwacja innych',
+                analogia_historyczna: 'Analogia historyczna',
+                badania: 'Badania',
+                autorytet: 'Autorytet',
+                brak: 'Brak'
+            },
+            ironia: {
+                tak: 'Tak',
+                nie: 'Nie'
+            },
+            winny: {
+                rodzice: 'Rodzice',
+                politycy: 'Politycy',
+                media_spolecznosciowe: 'Media społecznościowe',
+                szkola_panstwo: 'Szkoła i państwo',
+                inne: 'Inne',
+                brak: 'Brak'
+            },
+            typ: {
+                komentarz: 'Komentarz',
+                odpowiedz: 'Odpowiedź'
+            }
+        };
+
+        let allComments = [];
+
+        // Załaduj dane
+        async function loadData() {
+            try {
+                const response = await fetch('dane/komentarze.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                allComments = await response.json();
+                render();
+            } catch (error) {
+                document.querySelector('.container').innerHTML = 
+                    `<div class="error">Błąd wczytywania danych: ${error.message}</div>`;
+            }
+        }
+
+        // Filtruj komentarze dla wykresu 1: stanowisko, tylko temat gry_i_agresja, tylko z stanowiskiem
+        function getPlot1Data() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja' && c.stanowisko && c.stanowisko !== 'brak');
+            const counts = {};
+            filtered.forEach(c => {
+                counts[c.stanowisko] = (counts[c.stanowisko] || 0) + 1;
+            });
+            return { data: counts, n: filtered.length };
+        }
+
+        // Wykres 1
+        function renderPlot1() {
+            const { data, n } = getPlot1Data();
+            const labels = ['Odrzuca', 'Niuansuje', 'Popiera'];
+            const values = [data.odrzuca || 0, data.niuansuje || 0, data.popiera || 0];
+            const order = ['odrzuca', 'niuansuje', 'popiera'];
+            
+            const trace = {
+                y: labels,
+                x: values,
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: '#e74c3c' },
+                text: values.map(v => v.toString()),
+                textposition: 'outside'
+            };
+
+            const layout = {
+                title: { text: `Stanowisko (n=${n})`, font: { size: 14 } },
+                xaxis: { title: 'Liczba', range: [0, Math.max(...values) * 1.15] },
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 120, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot1', [trace], layout, config);
+        }
+
+        // Filtruj komentarze dla wykresu 2: podstawa zdania, temat gry_i_agresja, tylko z stanowiskiem
+        function getPlot2Data() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja' && c.stanowisko && c.stanowisko !== 'brak');
+            const counts = {};
+            filtered.forEach(c => {
+                const basis = c.podstawa || 'brak';
+                counts[basis] = (counts[basis] || 0) + 1;
+            });
+            return { data: counts, n: filtered.length };
+        }
+
+        // Wykres 2
+        function renderPlot2() {
+            const { data, n } = getPlot2Data();
+            const sorted = Object.entries(data).sort((a, b) => b[1] - a[1]);
+            const labels = sorted.map(([v]) => categoryLabels.podstawa[v] || v);
+            const values = sorted.map(([, c]) => c);
+            
+            const trace = {
+                y: labels,
+                x: values,
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: '#e74c3c' },
+                text: values.map(v => v.toString()),
+                textposition: 'outside'
+            };
+
+            const layout = {
+                title: { text: `Podstawa zdania (n=${n})`, font: { size: 14 } },
+                xaxis: { title: 'Liczba', range: [0, Math.max(...values) * 1.15] },
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 170, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot2', [trace], layout, config);
+        }
+
+        // Wykres 3: 100% stacked bar (stanowisko w podziale na podstawę)
+        function renderPlot3() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja' && c.stanowisko && c.stanowisko !== 'brak');
+            const basis_list = ['wlasne_doswiadczenie', 'analogia_historyczna', 'badania'];
+            const positions = ['odrzuca', 'niuansuje', 'popiera'];
+            
+            const traces = [];
+            positions.forEach((pos, idx) => {
+                const y_vals = basis_list.map(basis => {
+                    const subset = filtered.filter(c => (c.podstawa || 'brak') === basis);
+                    if (subset.length === 0) return 0;
+                    const count = subset.filter(c => c.stanowisko === pos).length;
+                    return (count / subset.length) * 100;
+                });
+                traces.push({
+                    y: basis_list.map(b => categoryLabels.podstawa[b]),
+                    x: y_vals,
+                    name: categoryLabels.stanowisko[pos],
+                    type: 'bar',
+                    orientation: 'h',
+                    text: y_vals.map(v => v.toFixed(0) + '%'),
+                    textposition: 'inside'
+                });
+            });
+
+            const layout = {
+                title: { text: `Stanowisko w podziale na podstawę (n=${filtered.length})`, font: { size: 14 } },
+                xaxis: { title: '%', range: [0, 100] },
+                barmode: 'stack',
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 170, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot3', traces, layout, config);
+        }
+
+        // Wykres 4: kogo obwiniają osoby odrzucające tezę
+        function getPlot4Data() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja' && c.stanowisko === 'odrzuca');
+            const withWinny = filtered.filter(c => c.winny && c.winny !== 'brak');
+            const counts = {};
+            withWinny.forEach(c => {
+                counts[c.winny] = (counts[c.winny] || 0) + 1;
+            });
+            return { data: counts, n: withWinny.length };
+        }
+
+        // Wykres 4
+        function renderPlot4() {
+            const { data, n } = getPlot4Data();
+            const sorted = Object.entries(data).sort((a, b) => b[1] - a[1]);
+            const labels = sorted.map(([v]) => categoryLabels.winny[v] || v);
+            const values = sorted.map(([, c]) => c);
+            
+            const trace = {
+                y: labels,
+                x: values,
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: '#e74c3c' },
+                text: values.map(v => v.toString()),
+                textposition: 'outside'
+            };
+
+            const layout = {
+                title: { text: `Kogo obwiniają osoby odrzucające tezę (n=${n})`, font: { size: 14 } },
+                xaxis: { title: 'Liczba', range: [0, Math.max(...values) * 1.15] },
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 170, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot4', [trace], layout, config);
+        }
+
+        // Wykres 5: odsetek komentarzy głównych z 10+ polubieniami
+        function renderPlot5() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja' && c.typ === 'komentarz');
+            const basis_list = ['wlasne_doswiadczenie', 'obserwacja_innych', 'analogia_historyczna', 'badania', 'autorytet', 'brak'];
+            
+            const labels = basis_list.map(b => categoryLabels.podstawa[b]);
+            const percentages = basis_list.map(basis => {
+                const subset = filtered.filter(c => (c.podstawa || 'brak') === basis);
+                if (subset.length === 0) return 0;
+                const popular = subset.filter(c => (c.polubienia || 0) >= 10).length;
+                return (popular / subset.length) * 100;
+            });
+
+            const trace = {
+                y: labels,
+                x: percentages,
+                type: 'bar',
+                orientation: 'h',
+                marker: { color: '#e74c3c' },
+                text: percentages.map(v => v.toFixed(1) + '%'),
+                textposition: 'outside'
+            };
+
+            const layout = {
+                title: { text: `Odsetek komentarzy głównych z 10+ polubieniami (n=${filtered.length})`, font: { size: 14 } },
+                xaxis: { title: '%', range: [0, Math.max(...percentages) * 1.15] },
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 170, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot5', [trace], layout, config);
+        }
+
+        // Wykres 6: 100% stacked bar (stanowisko w komentarzach głównych i odpowiedziach)
+        function renderPlot6() {
+            const filtered = allComments.filter(c => c.temat === 'gry_i_agresja');
+            const typs = ['komentarz', 'odpowiedz'];
+            const positions = ['odrzuca', 'niuansuje', 'popiera', 'brak'];
+            
+            const traces = [];
+            positions.forEach(pos => {
+                const y_vals = typs.map(typ => {
+                    const subset = filtered.filter(c => c.typ === typ);
+                    if (subset.length === 0) return 0;
+                    const count = subset.filter(c => c.stanowisko === pos).length;
+                    return (count / subset.length) * 100;
+                });
+                traces.push({
+                    y: ['Komentarze główne', 'Odpowiedzi'],
+                    x: y_vals,
+                    name: categoryLabels.stanowisko[pos],
+                    type: 'bar',
+                    orientation: 'h',
+                    text: y_vals.map(v => v.toFixed(0) + '%'),
+                    textposition: 'inside'
+                });
+            });
+
+            const layout = {
+                title: { text: `Stanowisko w komentarzach i odpowiedziach (n=${filtered.length})`, font: { size: 14 } },
+                xaxis: { title: '%', range: [0, 100] },
+                barmode: 'stack',
+                yaxis: { autorange: 'reversed' },
+                margin: { l: 150, r: 50, t: 50, b: 50 },
+                hovermode: 'closest'
+            };
+
+            const config = { responsive: true };
+            Plotly.newPlot('plot6', traces, layout, config);
+        }
+
+        // Zrender wszystkie wykresy
+        function render() {
+            renderPlot1();
+            renderPlot2();
+            renderPlot3();
+            renderPlot4();
+            renderPlot5();
+            renderPlot6();
+            
+            // Dopasuj szerokość wykresów do rodzica
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.js-plotly-plot').forEach(p => {
+                    if (p.parentElement) {
+                        Plotly.relayout(p, { width: p.parentElement.clientWidth });
+                    }
+                });
+            });
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
